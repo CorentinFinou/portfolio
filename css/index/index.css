@@ -159,9 +159,10 @@
 }
 
 .realisations-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
 }
 
 .realisation-card {
@@ -172,6 +173,8 @@
     text-decoration: none;
     color: inherit;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex: 0 1 340px;
+    max-width: 100%;
 }
 
 .realisation-card:hover {

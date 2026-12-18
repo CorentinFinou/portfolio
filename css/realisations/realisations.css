@@ -63,6 +63,15 @@
     color: var(--color-primary);
 }
 
+.project-content h3 {
+    font-size: 1.5rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-primary);
+    border-left: 4px solid var(--color-accent);
+    padding-left: 0.9rem;
+}
+
 .project-content p {
     font-size: 1.2rem;
     line-height: 1.8;
@@ -80,6 +89,44 @@
     line-height: 1.8;
     margin-bottom: 0.8rem;
     color: #666;
+    text-align: justify;
+}
+
+.project-content code {
+    background: rgba(163, 171, 217, 0.22);
+    color: var(--color-primary);
+    padding: 0.12rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.95em;
+}
+
+.ac-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 2rem;
+}
+
+.ac-card h3 {
+    margin-top: 0;
+    margin-bottom: 0.4rem;
+    font-size: 1.35rem;
+    color: var(--color-primary);
+    border-left: 4px solid var(--color-accent);
+    padding-left: 0.8rem;
+}
+
+.ac-card .ac-subtitle {
+    font-size: 1rem;
+    color: var(--color-accent);
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    padding-left: 1.05rem;
+}
+
+.ac-card ul {
+    margin-bottom: 0;
 }
 
 .project-images {
@@ -116,19 +163,22 @@
     color: var(--color-primary);
 }
 
-.trace-images-container{
+.trace-images-container {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 2rem;
+    margin: 2rem 0;
 }
 
-.trace-image-container{
+.trace-image-container {
     display: flex;
     flex-direction: column;
     align-items: center;
+    flex: 1;
 }
 
-.trace-images-container img{
+.trace-images-container img {
     max-width: 100%;
     height: auto;
     border-radius: 12px;
@@ -137,9 +187,10 @@
     border-width: 5px;
 }
 
-.trace-image-container p{
+.trace-image-container p {
     font-size: 16px;
     text-align: center;
+    margin-top: 0.6rem;
 }
 
 @media (max-width: 768px) {
@@ -154,7 +205,16 @@
     .project-images {
         grid-template-columns: 1fr;
     }
+
+    .trace-images-container {
+        flex-direction: column;
+    }
+
+    .ac-card {
+        padding: 1.4rem;
+    }
 }
+
 .realisation-hero {
     min-height: 60vh;
     display: flex;

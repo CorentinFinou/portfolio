@@ -1,0 +1,13 @@
+.realisation-hero {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url("../../images/realisations/stageArcadie/lnmsNouveauDashboard.png") no-repeat;
+    background-size: cover;
+    background-position: center;
+    padding: 2rem;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}

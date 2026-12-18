@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stage — Administration réseau et cybersécurité (Arcadie SCIC)</title>
+    <link rel="stylesheet" href="../css/commun.css">
+    <link rel="stylesheet" href="../css/realisations/stageArcadie/realisationStageArcadie.css">
+    <link rel="stylesheet" href="../css/realisations/realisations.css">
+</head>
+<body>
+    <header>
+        <div class="burger-container">
+            <div class="burger" id="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <nav id="nav">
+        <a href="../index.html#accueil">Accueil</a>
+        <a href="#contexte">Contexte</a>
+        <a href="#contribution">Contribution</a>
+        <a href="#resultats">Résultats</a>
+        <a href="#competences">Compétences &amp; AC</a>
+    </nav>
+
+    <svg class="cable-svg" id="cable-svg"></svg>
+
+    <section class="realisation-hero">
+        <div>
+            <h1>Stage — Administration réseau &amp; cybersécurité</h1>
+            <p>Arcadie SCIC &bull; Avril – Juillet 2026 (12 semaines)</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="project-details">
+            <div class="detail-card">
+                <h3>Entreprise</h3>
+                <p>Arcadie SCIC</p>
+                <p>Méjannes-lès-Alès (Gard)</p>
+            </div>
+            <div class="detail-card">
+                <h3>Rôle</h3>
+                <p>Stagiaire Administration réseau &amp; Cybersécurité</p>
+            </div>
+            <div class="detail-card">
+                <h3>Équipe</h3>
+                <p>Cercle informatique (3 personnes)</p>
+                <p>Organisation en Holacratie</p>
+            </div>
+            <div class="detail-card">
+                <h3>Technologies</h3>
+                <p>Cisco IOS, Fortigate 120G, VLAN, SNMP, LibreNMS, Graylog, Docker, Nginx, n8n</p>
+            </div>
+        </div>
+
+        <div class="project-details comp">
+            <div class="detail-card">
+                <h3>Compétence 3 : Administrer des systèmes informatiques communicants complexes</h3>
+                <p>Déployer des services dans une architecture réseau</p>
+            </div>
+        </div>
+        <div class="project-details comp">
+            <div class="detail-card">
+                <h3>Compétence 5 : Conduire un projet</h3>
+                <p>Appliquer une démarche de suivi de projet en fonction des besoins métiers des clients et des utilisateurs</p>
+            </div>
+        </div>
+        <div class="project-details comp">
+            <div class="detail-card">
+                <h3>Compétence 6 : Collaborer au sein d’une équipe informatique</h3>
+                <p>Situer son rôle et ses missions au sein d'une équipe informatique</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contexte">
+        <h2 class="section-title">Contexte du stage</h2>
+        <div class="project-content">
+            <p>
+                Dans le cadre de ma deuxième année de BUT Informatique (parcours <strong>DACS</strong>), j'ai effectué un stage de 12 semaines au sein du cercle informatique d'<strong>Arcadie SCIC</strong>, une PME française de plus d'une centaine de salariés spécialisée dans la production et la commercialisation d'épices biologiques (marques <em>Arcadie</em>, <em>Cook</em> et <em>L'Herbier</em>).
+            </p>
+            <p>
+                L'entreprise fonctionne selon un modèle d'<strong>holacratie</strong> (organisation décentralisée en cercles et réunions de triage proches de la démarche Agile-Scrum). L'ensemble de l'activité repose sur un progiciel interne développé sous <strong>4D</strong> (stocks, production sur tablettes, finances, clients, RH). La moindre coupure réseau ferme immédiatement les sessions de toute l'entreprise : la <strong>disponibilité</strong>, la <strong>segmentation</strong> et la <strong>protection des données</strong> sont donc critiques.
+            </p>
+            <p>
+                L'infrastructure s'étend sur trois bâtiments (dont le bâtiment des Genêts en cours de livraison), articulée autour d'un parc majoritairement <strong>macOS</strong>, de serveurs virtualisés (Proxmox), de 10 switches <strong>Cisco 2960</strong> centralisés par un <strong>Cisco 4500</strong>, d'un pare-feu <strong>Fortigate 120G</strong> et de NAS Synology (dont une sauvegarde externalisée chez le prestataire STR). Mes missions se sont structurées autour de trois axes : <strong>auditer et documenter le réseau</strong>, <strong>poursuivre sa sécurisation</strong> et <strong>améliorer la supervision et la journalisation</strong>.
+            </p>
+        </div>
+    </section>
+
+    <section class="section" id="contribution">
+        <h2 class="section-title">Ce que j'ai fait</h2>
+        <div class="project-content">
+
+            <h3>1. Audit réseau et refonte de la documentation</h3>
+            <p>
+                Avant toute intervention en production, il était indispensable de maîtriser précisément l'existant. Or, le schéma d'architecture de référence datait de 2021 : équipements retirés (fibre ESI, routeur ADSL, PABX), nouveaux switches non répertoriés et incohérences dans certaines configurations.
+            </p>
+            <p>
+                J'ai d'abord reconstruit une <strong>simulation complète sous Cisco Packet Tracer</strong> à partir des configurations réelles afin d'expérimenter sans risque. Les modèles simulés étant limités à 24 ports (contre 48 en production), j'ai dû réaliser un remappage rigoureux de chaque interface tout en conservant les affectations VLAN. Cette analyse approfondie m'a permis d'identifier et de corriger de vraies erreurs de configuration en production — par exemple un agrégat de 2 Gb entre deux switches où un mauvais port était configuré en <code>trunk</code>.
+            </p>
+            <p>
+                À partir de ces vérifications, j'ai produit un <strong>nouveau schéma d'architecture réseau</strong>, mis à jour les plans d'implantation Wi-Fi et DECT (incluant le bâtiment des Genêts), enrichi les pages du <strong>wiki Redmine</strong> ainsi qu'un inventaire Excel des équipements, et audité les quelque <strong>130 règles (policies)</strong> du Fortigate 120G (politique du moindre privilège, profils UTM, Virtual IPs).
+            </p>
+
+            <div class="trace-images-container">
+                <div class="trace-image-container">
+                    <img src="../css/images/realisations/stageArcadie/packetTracer.png" alt="Simulation réseau Cisco Packet Tracer" class="project-image">
+                    <p>Simulation de l'infrastructure sous Cisco Packet Tracer</p>
+                </div>
+                <div class="trace-image-container">
+                    <img src="../css/images/realisations/stageArcadie/nouveauSchemaReseau.png" alt="Nouveau schéma d'architecture réseau" class="project-image">
+                    <p>Nouveau schéma d'architecture réseau actualisé</p>
+                </div>
+            </div>
+
+            <h3>2. Sécurisation par segmentation VLAN et pare-feu</h3>
+            <p>
+                Pour abandonner le modèle périmétrique historique (où postes utilisateurs et serveurs cohabitaient dans le VLAN par défaut) et limiter tout mouvement latéral en cas de compromission, j'ai poursuivi l'isolation des serveurs dans des <strong>VLANs dédiés</strong> contrôlés par le pare-feu Fortigate.
+            </p>
+            <ul>
+                <li><strong>Protocole reproductible sur le serveur témoin GLPI (VLAN 316) :</strong> création de l'interface VLAN et des objets d'adresses sur le Fortigate, rédaction des policies en moindre privilège, re-paramétrage réseau sous Proxmox, mise à jour DNS/Active Directory et documentation sur Redmine. Ce premier cas a permis d'identifier un point clé : un VLAN doit impérativement être déclaré sur l'ensemble des switches traversés, même sans port d'accès dédié, faute de quoi les paquets sont bloqués.</li>
+                <li><strong>Migration de LibreNMS (VLAN 317) :</strong> mise en place de 6 nouvelles policies SNMP/PING vers les différents segments (switches, serveurs, DMZ, LAN, Raspberry Pi d'affichage, NAS externe) et mise à jour des agents SNMP. J'ai également diagnostiqué et résolu deux anomalies : un défaut de réponse PING sur des passerelles Wattsense (contourné par une règle dédiée avec NAT) et un blocage vers le NAS externe dû à la plage d'endpoint configurée dans le tunnel IPsec partagé avec le prestataire STR.</li>
+                <li><strong>Isolation de Graylog (VLAN 318) :</strong> création d'un service personnalisé Syslog UDP et de règles strictes limitant l'accès à l'interface web au seul groupe d'adresses MAC du service informatique.</li>
+                <li><strong>Threat Feed dynamique sur le Fortigate :</strong> pour éviter de polluer la base d'objets du pare-feu en bannissant des IP malveillantes une par une, j'ai déployé un conteneur <strong>Docker Nginx</strong> léger servant des listes d'IPv4/IPv6 bloquées, relié au Fortigate via un <em>External Connector (Threat Feed)</em> utilisé dans des policies de blocage mises à jour dynamiquement.</li>
+            </ul>
+
+            <div class="trace-images-container">
+                <div class="trace-image-container">
+                    <img src="../css/images/realisations/stageArcadie/threatFeedIpv4.png" alt="Configuration Threat Feed IPv4 sur Fortigate" class="project-image">
+                    <p>External Connector (Threat Feed IPv4) configuré sur le Fortigate 120G</p>
+                </div>
+            </div>
+
+            <h3>3. Supervision (LibreNMS), journalisation (Graylog) et réponse à incident</h3>
+            <p>
+                En parallèle de sa migration, j'ai retravaillé l'outil de supervision <strong>LibreNMS</strong> : ajout de widgets critiques sur le dashboard affiché dans le bureau (ressources du serveur 4D, nombre de sessions actives du Fortigate, débits 4G de secours et VPN vers le NAS externe), correction d'un bug sur le widget disques (qui remontait des usages de 500 % à cause des sauvegardes 4D) et fiabilisation des alertes de coupure fibre en remplaçant des seuils de latence arbitraires par l'interrogation directe de l'OID SNMP <code>fgVWLHealthCheckLinkState</code>.
+            </p>
+
+            <div class="trace-images-container">
+                <div class="trace-image-container">
+                    <img src="../css/images/realisations/stageArcadie/lnmsNouveauDashboard.png" alt="Nouveau dashboard LibreNMS" class="project-image">
+                    <p>Dashboard LibreNMS refondu et affiché en temps réel dans le service</p>
+                </div>
+            </div>
+
+            <p>
+                LibreNMS permettant de constater un pic de trafic sans en expliquer l'origine, j'ai déployé de A à Z un serveur de journalisation centralisée <strong>Graylog 6.0</strong> (avec <strong>OpenSearch</strong> et <strong>MongoDB</strong>) via <strong>Docker Compose</strong> pour garantir reproductibilité et compatibilité système, avec volumes persistants et <em>bind mounts</em> CSV référençant les adresses MAC légitimes du parc.
+            </p>
+            <p>
+                Après avoir configuré l'envoi des journaux en mode push depuis le Fortigate (Syslog TCP) et l'ensemble des switches Cisco (Syslog UDP + synchronisation NTP sur le pare-feu), j'ai structuré la collecte en <strong>7 streams</strong> (trafic, sécurité, SSL, système, VPN, filtre web et switches) et écrit <strong>23 pipeline rules</strong> pour parser les logs bruts par regex, enrichir et normaliser les messages tout en conservant le log d'origine.
+            </p>
+
+            <div class="trace-images-container">
+                <div class="trace-image-container">
+                    <img src="../css/images/realisations/stageArcadie/pipelineCiscoParse.png" alt="Pipeline rule parsing Cisco" class="project-image">
+                    <p>Pipeline rule Graylog : parsing regex des logs switches Cisco</p>
+                </div>
+                <div class="trace-image-container">
+                    <img src="../css/images/realisations/stageArcadie/pipelineFortiExtract.png" alt="Pipeline rule normalisation Fortigate" class="project-image">
+                    <p>Pipeline rule Graylog : normalisation lisible du trafic Fortigate</p>
+                </div>
+            </div>
+
+            <p>
+                Enfin, j'ai créé plusieurs tableaux de bord statistiques ainsi que <strong>4 alertes de détection</strong> (adresse MAC inconnue, connexions extérieures anormales, pic de DENY et scan de ports). Dès le <strong>11 juin 2026</strong>, l'une de ces alertes a détecté une attaque active : une IP étrangère envoyait plusieurs centaines de requêtes par heure sur un port exposé destiné au suivi des panneaux solaires. Une capture de paquets sur le Fortigate a révélé une tentative connue d'injection de commande (<code>POST /boaform/Ping6Config</code>). L'IP a été bloquée immédiatement via notre Threat Feed et signalée. Dans la continuité, j'ai amorcé un <strong>workflow d'automatisation n8n</strong> interrogeant Shodan, AbuseIPDB et VirusTotal à réception d'une alerte Graylog pour générer un rapport d'évaluation de la menace.
+            </p>
+
+            <div class="trace-images-container">
+                <div class="trace-image-container">
+                    <img src="../css/images/realisations/stageArcadie/graylogTrafficExterieur.png" alt="Dashboard Graylog trafic extérieur" class="project-image">
+                    <p>Dashboard Graylog permettant d'identifier les anomalies de trafic extérieur</p>
+                </div>
+                <div class="trace-image-container">
+                    <img src="../css/images/realisations/stageArcadie/workflowN8n.png" alt="Workflow d'automatisation n8n" class="project-image">
+                    <p>Workflow n8n d'enrichissement automatique des alertes de sécurité</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section" id="resultats">
+        <h2 class="section-title">Résultats &amp; Bilan</h2>
+        <div class="project-content">
+            <p>
+                Sur le plan technique, les objectifs du stage ont tous été remplis : le cercle informatique dispose désormais d'une documentation et de schémas à jour, d'un environnement simulé, d'un protocole éprouvé de migration VLAN déjà appliqué à trois serveurs critiques, d'une supervision LibreNMS fiabilisée et d'une véritable visibilité de sécurité via Graylog qui a prouvé son utilité sur un incident réel dès sa mise en service.
+            </p>
+            <p>
+                Sur le plan professionnel, cette immersion m'a permis de m'adapter rapidement à un environnement technique exigeant (macOS, équipements Cisco/Fortinet en production, fonctionnement en holacratie). Ma progression en <strong>autonomie</strong> a été très nette : accompagné de près lors de la phase d'audit initial, j'ai mené le déploiement complet de Graylog en quasi-totale autonomie et pris l'initiative de proposer des améliorations concrètes (Threat Feed Docker/Nginx et workflow n8n). Cette expérience a d'ailleurs débouché sur la poursuite de mon parcours chez Arcadie en alternance pour ma 3ème année de BUT.
+            </p>
+        </div>
+    </section>
+
+    <section class="section" id="competences">
+        <h2 class="section-title">Compétences &amp; Apprentissages Critiques</h2>
+        <div class="project-content">
+
+            <div class="ac-card">
+                <h3>Compétence 3 — Administrer des systèmes informatiques communicants complexes (Niveau 2)</h3>
+                <p class="ac-subtitle">Déployer des services dans une architecture réseau</p>
+                <ul>
+                    <li><strong>AC23.01 — Concevoir et développer des applications communicantes :</strong> écriture de 23 <em>pipeline rules</em> Graylog (parsing regex, routage de streams et normalisation des journaux) et conception d'un workflow n8n communicant par API avec Graylog, Shodan, AbuseIPDB et VirusTotal.</li>
+                    <li><strong>AC23.02 — Utiliser des serveurs et des services réseaux virtualisés :</strong> modélisation du réseau sous Cisco Packet Tracer, administration de machines virtuelles sur Proxmox (GLPI, LibreNMS, Graylog) et déploiement conteneurisé sous Docker / Docker Compose (pile Graylog + OpenSearch + MongoDB et serveur HTTP Nginx).</li>
+                    <li><strong>AC23.03 — Sécuriser les services et données d'un système :</strong> segmentation en VLANs dédiés (316, 317, 318), configuration de politiques de pare-feu Fortigate 120G en moindre privilège, mise en place d'un Threat Feed dynamique, analyse d'un tunnel IPsec et détection/blocage en production de l'attaque <code>Ping6Config</code>.</li>
+                </ul>
+            </div>
+
+            <div class="ac-card">
+                <h3>Compétence 5 — Conduire un projet (Niveau 2)</h3>
+                <p class="ac-subtitle">Appliquer une démarche de suivi de projet en fonction des besoins métiers des clients et des utilisateurs</p>
+                <ul>
+                    <li><strong>AC25.01 — Identifier les processus présents dans une organisation en vue d'améliorer les systèmes d'information :</strong> analyse du fonctionnement en holacratie, de la dépendance vitale de tous les métiers au progiciel 4D et des risques liés à l'obsolescence documentaire et à l'absence de journalisation centralisée.</li>
+                    <li><strong>AC25.02 — Formaliser les besoins du client et de l'utilisateur :</strong> en l'absence de cahier des charges formel, rédaction autonome de trois <em>Product Backlogs</em> complets (User Stories, critères d'acceptation et priorités) cadrant chaque grand projet du stage.</li>
+                    <li><strong>AC25.03 — Identifier les critères de faisabilité d'un projet informatique :</strong> évaluation des contraintes matérielles et de continuité de service (choix de Packet Tracer vs GNS3, choix de Graylog Open sous Docker pour lever les incompatibilités kernel/MongoDB, validation préalable du protocole VLAN sur un serveur non critique).</li>
+                    <li><strong>AC25.04 — Définir et mettre en œuvre une démarche de suivi de projet :</strong> application d'un cycle structuré en 7 étapes (analyse des besoins, étude de l'existant, choix de solution, expérimentation hors production, réalisation, validation tuteur, déploiement) et participation aux réunions de triage du service.</li>
+                </ul>
+            </div>
+
+            <div class="ac-card">
+                <h3>Compétence 6 — Collaborer au sein d'une équipe informatique (Niveau 2)</h3>
+                <p class="ac-subtitle">Situer son rôle et ses missions au sein d'une équipe informatique</p>
+                <ul>
+                    <li><strong>AC26.01 — Comprendre la diversité, la structure et la dimension de l'informatique dans une organisation :</strong> compréhension de la répartition des rôles au sein du cercle informatique (développement 4D, infrastructure, support/administratif) ainsi que de l'articulation avec les prestataires externes (STR pour la fibre, le tunnel IPsec et les sauvegardes externalisées).</li>
+                    <li><strong>AC26.02 — Appliquer une démarche pour intégrer une équipe informatique :</strong> appropriation rapide des outils et usages de l'équipe (environnement macOS, Redmine, Vaultwarden, réunions de triage) et montée progressive en autonomie jusqu'à devenir force de proposition.</li>
+                    <li><strong>AC26.03 &amp; AC26.04 — Mobiliser ses compétences interpersonnelles et rendre compte de son activité professionnelle :</strong> échanges réguliers et points de validation avec mon tuteur, rédaction de procédures durables sur le wiki Redmine, partage de schémas lisibles par des tiers et restitution claire des diagnostics d'incidents.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>
+            <a href="../index.html">Accueil</a>
+            <a href="contact.html">Contact</a>
+        </p>
+    </footer>
+
+    <script src="../js/commun.js"></script>
+</body>
+</html>
